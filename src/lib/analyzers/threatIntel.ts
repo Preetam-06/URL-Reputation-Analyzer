@@ -196,20 +196,22 @@ async function checkIpQualityScore(targetUrl: string): Promise<ThreatIntelSource
 
 /** Runs all configured threat-intel providers in parallel; never throws. */
 export async function runThreatIntel(targetUrl: string): Promise<ThreatIntelSource[]> {
-  const results = await Promise.allSettled([
+  const [google, virustotal, ipqs] = await Promise.allSettled([
     checkGoogleSafeBrowsing(targetUrl),
     checkVirusTotal(targetUrl),
     checkIpQualityScore(targetUrl)
   ]);
 
-  return results.map((r, i) =>
-    r.status === "fulfilled"
-      ? r.value
-      : {
-          provider: (["Google Safe Browsing", "VirusTotal", "IPQualityScore"] as const)[i],
-          configured: false,
-          status: "unknown" as const,
-          detail: "Provider check failed unexpectedly."
-        }
-  );
+  const fallback = (provider: ThreatIntelSource["provider"]): ThreatIntelSource => ({
+    provider,
+    configured: false,
+    status: "unknown",
+    detail: "Provider check failed unexpectedly."
+  });
+
+  return [
+    google.status === "fulfilled" ? google.value : fallback("Google Safe Browsing"),
+    virustotal.status === "fulfilled" ? virustotal.value : fallback("VirusTotal"),
+    ipqs.status === "fulfilled" ? ipqs.value : fallback("IPQualityScore")
+  ];
 }

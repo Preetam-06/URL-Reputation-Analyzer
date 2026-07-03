@@ -10,6 +10,10 @@ interface SslInspection {
   error?: string;
 }
 
+function firstValue(field: string | string[] | undefined): string | null {
+  if (!field) return null;
+  return Array.isArray(field) ? field[0] ?? null : field;
+}
 function inspectCertificate(hostname: string): Promise<SslInspection> {
   return new Promise((resolve) => {
     const socket = tls.connect(
@@ -32,10 +36,10 @@ function inspectCertificate(hostname: string): Promise<SslInspection> {
               ? Math.round((expiry.getTime() - Date.now()) / (1000 * 60 * 60 * 24))
               : null;
             resolve({
-              valid: authorized && (daysUntilExpiry === null || daysUntilExpiry > 0),
-              daysUntilExpiry,
-              issuer: cert.issuer?.O ?? cert.issuer?.CN ?? null
-            });
+            valid: authorized && (daysUntilExpiry === null || daysUntilExpiry > 0),
+            daysUntilExpiry,
+            issuer: firstValue(cert.issuer?.O) ?? firstValue(cert.issuer?.CN)
+          });
           }
         } catch (err) {
           resolve({
