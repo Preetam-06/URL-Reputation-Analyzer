@@ -5,6 +5,11 @@ risk indicators and returns a 0–100 risk score with a human-readable
 breakdown. Built with Next.js 15 (App Router), TypeScript, and Tailwind CSS,
 deployable to Vercel with zero configuration.
 
+
+## Vercel 
+
+https://url-reputation-analyzer.vercel.app/
+
 ## Features
 
 - **URL validation & normalization** — accepts bare domains or full URLs
