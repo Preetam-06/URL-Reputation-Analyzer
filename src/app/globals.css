@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root.dark {
+  --c-void: #0b0e14;
+  --c-panel: #12161f;
+  --c-panel-raised: #161b26;
+  --c-line: #1e2530;
+  --c-line-soft: #171c26;
+  --c-ink: #e6e9ef;
+  --c-dim: #8b93a7;
+  --c-faint: #535c70;
+  color-scheme: dark;
+}
+
+:root.light {
+  --c-void: #f5f6f8;
+  --c-panel: #ffffff;
+  --c-panel-raised: #fbfbfc;
+  --c-line: #e2e5eb;
+  --c-line-soft: #edeff3;
+  --c-ink: #12161f;
+  --c-dim: #565f75;
+  --c-faint: #8b93a7;
+  color-scheme: light;
+}
+
+* {
+  border-color: var(--c-line);
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(94, 234, 212, 0.06), transparent 40%),
+    radial-gradient(circle at 85% 20%, rgba(94, 234, 212, 0.04), transparent 35%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: rgba(94, 234, 212, 0.25);
+  color: var(--c-ink);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--c-line);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--c-faint);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+.focus-ring {
+  outline: none;
+}
+.focus-ring:focus-visible {
+  outline: 2px solid #5eead4;
+  outline-offset: 2px;
+}
